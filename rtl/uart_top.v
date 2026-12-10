@@ -17,7 +17,8 @@ module uart_top #(
     // Receiver interface
     input  wire       rx,
     output wire [7:0] rx_data,
-    output wire       rx_valid
+    output wire       rx_valid,
+    output wire       frame_error
 );
 
     uart_tx #(
@@ -41,7 +42,8 @@ module uart_top #(
         .rst_n(rst_n),
         .rx(rx),
         .rx_data(rx_data),
-        .rx_valid(rx_valid)
+        .rx_valid(rx_valid),
+        .frame_error(frame_error)
     );
 
 endmodule
