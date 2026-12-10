@@ -1,0 +1,10 @@
+# simulator output
+*.vvp
+*.vcd
+build/
+# OpenLane full run folders (huge; we only keep selected deliverables)
+runs/
+# misc
+*.bak
+__pycache__/
+.DS_Store
