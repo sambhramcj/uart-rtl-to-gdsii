@@ -90,7 +90,7 @@ def main():
                       f"{time.time()-t0:.0f}s", flush=True)
                 fails = fails + 1 if row["status"] != "PASS" else 0
             with open(a.out, "w", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=COLUMNS)
+                w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
                 w.writeheader()
                 w.writerows(rows)
             if fails >= a.stop_after_fails:
