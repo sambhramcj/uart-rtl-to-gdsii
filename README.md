@@ -88,6 +88,8 @@ Observations:
 
 ![Metal layers and power straps](docs/images/layout_routing.png)
 
+![Layout opened in KLayout](docs/images/layout_klayout.png)
+
 ## Notes and limitations
 
 - **Power numbers are vectorless estimates** (default switching activity), not derived from simulation. Absolute values overstate a real UART running at its baud rate; use them for comparing runs, not as a power spec.
