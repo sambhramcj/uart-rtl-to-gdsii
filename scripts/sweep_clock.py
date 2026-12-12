@@ -37,7 +37,7 @@ def newest_run(ol_design, since):
 
 def row_from(period, res, run):
     pw = res["power_nom_rc"]
-    tot = lambda c: pw.get(c, {}).get("total_uW")
+    tot = lambda c: (round(pw[c]["total_uW"], 1) if c in pw else None)
     return {
         "period_ns": period, "freq_mhz": round(1000.0 / period, 1),
         "status": "PASS" if res["pass"] else "FAIL",
