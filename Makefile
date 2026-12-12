@@ -5,7 +5,7 @@ PY ?= python3
 
 TESTS := tb_baud_tick_gen tb_uart_tx tb_uart_rx tb_uart_rx_errors \
          tb_uart_rx_frame_error tb_uart tb_uart_bit_timing tb_uart_real_params \
-         tb_uart_waveform
+         tb_uart_waveform tb_uart_rx_equiv
 
 .PHONY: help test lint wave flow clean
 
@@ -20,7 +20,7 @@ test:
 > @mkdir -p build
 > @fail=0; \
 > for t in $(TESTS); do \
->   if ! iverilog -g2012 -o build/$$t.vvp rtl/*.v tb/$$t.v; then echo "COMPILE FAIL: $$t"; fail=1; continue; fi; \
+>   if ! iverilog -g2012 -o build/$$t.vvp rtl/*.v tb/ref/*.v tb/$$t.v; then echo "COMPILE FAIL: $$t"; fail=1; continue; fi; \
 >   out=$$(cd build && vvp $$t.vvp 2>&1); \
 >   echo "$$out" | grep -E "PASS|FAIL|ERROR"; \
 >   if echo "$$out" | grep -qE "FAIL|ERROR|fatal" || ! echo "$$out" | grep -q "PASS"; then echo "==> $$t FAILED"; fail=1; fi; \
