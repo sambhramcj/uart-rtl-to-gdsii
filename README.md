@@ -17,7 +17,7 @@ An 8N1 UART (transmitter, receiver, baud generator) written in Verilog, verified
 | Power, typical corner (vectorless estimate) | 278 uW | 975 uW |
 | Magic DRC / KLayout DRC / LVS / antenna | 0 / clean / 0 / 0 | 0 / clean / 0 / 0 |
 
-Setup slack at every library corner (nominal RC):
+Setup slack at every library corner (worst across the min, nominal and max RC extractions):
 
 | Corner | 20 ns | 5.7 ns |
 |---|---|---|
