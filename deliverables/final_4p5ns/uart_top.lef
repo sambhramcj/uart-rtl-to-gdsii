@@ -6,41 +6,41 @@ MACRO uart_top
   CLASS BLOCK ;
   FOREIGN uart_top ;
   ORIGIN 0.000 0.000 ;
-  SIZE 108.260 BY 118.980 ;
+  SIZE 96.435 BY 107.155 ;
   PIN VGND
     DIRECTION INOUT ;
     USE GROUND ;
     PORT
       LAYER met4 ;
-        RECT 20.150 10.640 21.750 106.320 ;
+        RECT 18.655 10.640 20.255 95.440 ;
     END
     PORT
       LAYER met4 ;
-        RECT 44.415 10.640 46.015 106.320 ;
+        RECT 39.930 10.640 41.530 95.440 ;
     END
     PORT
       LAYER met4 ;
-        RECT 68.680 10.640 70.280 106.320 ;
+        RECT 61.205 10.640 62.805 95.440 ;
     END
     PORT
       LAYER met4 ;
-        RECT 92.945 10.640 94.545 106.320 ;
+        RECT 82.480 10.640 84.080 95.440 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 25.280 102.820 26.880 ;
+        RECT 5.280 23.920 90.860 25.520 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 49.080 102.820 50.680 ;
+        RECT 5.280 45.000 90.860 46.600 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 72.880 102.820 74.480 ;
+        RECT 5.280 66.080 90.860 67.680 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 96.680 102.820 98.280 ;
+        RECT 5.280 87.160 90.860 88.760 ;
     END
   END VGND
   PIN VPWR
@@ -48,35 +48,35 @@ MACRO uart_top
     USE POWER ;
     PORT
       LAYER met4 ;
-        RECT 16.850 10.640 18.450 106.320 ;
+        RECT 15.355 10.640 16.955 95.440 ;
     END
     PORT
       LAYER met4 ;
-        RECT 41.115 10.640 42.715 106.320 ;
+        RECT 36.630 10.640 38.230 95.440 ;
     END
     PORT
       LAYER met4 ;
-        RECT 65.380 10.640 66.980 106.320 ;
+        RECT 57.905 10.640 59.505 95.440 ;
     END
     PORT
       LAYER met4 ;
-        RECT 89.645 10.640 91.245 106.320 ;
+        RECT 79.180 10.640 80.780 95.440 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 21.980 102.820 23.580 ;
+        RECT 5.280 20.620 90.860 22.220 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 45.780 102.820 47.380 ;
+        RECT 5.280 41.700 90.860 43.300 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 69.580 102.820 71.180 ;
+        RECT 5.280 62.780 90.860 64.380 ;
     END
     PORT
       LAYER met5 ;
-        RECT 5.280 93.380 102.820 94.980 ;
+        RECT 5.280 83.860 90.860 85.460 ;
     END
   END VPWR
   PIN clk
@@ -85,7 +85,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.852000 ;
     PORT
       LAYER met2 ;
-        RECT 53.910 114.980 54.190 118.980 ;
+        RECT 47.930 103.155 48.210 107.155 ;
     END
   END clk
   PIN frame_error
@@ -94,7 +94,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 112.920 4.000 113.520 ;
+        RECT 0.000 100.680 4.000 101.280 ;
     END
   END frame_error
   PIN rst_n
@@ -103,7 +103,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.990000 ;
     PORT
       LAYER met2 ;
-        RECT 6.070 0.000 6.350 4.000 ;
+        RECT 6.530 0.000 6.810 4.000 ;
     END
   END rst_n
   PIN rx
@@ -112,7 +112,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 4.120 4.000 4.720 ;
+        RECT 0.000 5.480 4.000 6.080 ;
     END
   END rx
   PIN rx_data[0]
@@ -130,7 +130,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 25.880 4.000 26.480 ;
+        RECT 0.000 24.520 4.000 25.120 ;
     END
   END rx_data[1]
   PIN rx_data[2]
@@ -139,7 +139,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 36.760 4.000 37.360 ;
+        RECT 0.000 34.040 4.000 34.640 ;
     END
   END rx_data[2]
   PIN rx_data[3]
@@ -148,7 +148,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 47.640 4.000 48.240 ;
+        RECT 0.000 43.560 4.000 44.160 ;
     END
   END rx_data[3]
   PIN rx_data[4]
@@ -157,7 +157,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 58.520 4.000 59.120 ;
+        RECT 0.000 53.080 4.000 53.680 ;
     END
   END rx_data[4]
   PIN rx_data[5]
@@ -166,7 +166,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 69.400 4.000 70.000 ;
+        RECT 0.000 62.600 4.000 63.200 ;
     END
   END rx_data[5]
   PIN rx_data[6]
@@ -175,7 +175,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 80.280 4.000 80.880 ;
+        RECT 0.000 72.120 4.000 72.720 ;
     END
   END rx_data[6]
   PIN rx_data[7]
@@ -184,7 +184,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 91.160 4.000 91.760 ;
+        RECT 0.000 81.640 4.000 82.240 ;
     END
   END rx_data[7]
   PIN rx_valid
@@ -193,7 +193,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 0.000 102.040 4.000 102.640 ;
+        RECT 0.000 91.160 4.000 91.760 ;
     END
   END rx_valid
   PIN tx
@@ -202,7 +202,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 104.260 19.080 108.260 19.680 ;
+        RECT 92.435 17.720 96.435 18.320 ;
     END
   END tx
   PIN tx_busy
@@ -211,7 +211,7 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 104.260 58.520 108.260 59.120 ;
+        RECT 92.435 53.080 96.435 53.680 ;
     END
   END tx_busy
   PIN tx_data[0]
@@ -220,7 +220,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 27.230 0.000 27.510 4.000 ;
+        RECT 24.930 0.000 25.210 4.000 ;
     END
   END tx_data[0]
   PIN tx_data[1]
@@ -229,7 +229,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 37.810 0.000 38.090 4.000 ;
+        RECT 34.130 0.000 34.410 4.000 ;
     END
   END tx_data[1]
   PIN tx_data[2]
@@ -238,7 +238,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 48.390 0.000 48.670 4.000 ;
+        RECT 43.330 0.000 43.610 4.000 ;
     END
   END tx_data[2]
   PIN tx_data[3]
@@ -247,7 +247,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 58.970 0.000 59.250 4.000 ;
+        RECT 52.530 0.000 52.810 4.000 ;
     END
   END tx_data[3]
   PIN tx_data[4]
@@ -256,7 +256,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 69.550 0.000 69.830 4.000 ;
+        RECT 61.730 0.000 62.010 4.000 ;
     END
   END tx_data[4]
   PIN tx_data[5]
@@ -265,7 +265,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 80.130 0.000 80.410 4.000 ;
+        RECT 70.930 0.000 71.210 4.000 ;
     END
   END tx_data[5]
   PIN tx_data[6]
@@ -274,7 +274,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 90.710 0.000 90.990 4.000 ;
+        RECT 80.130 0.000 80.410 4.000 ;
     END
   END tx_data[6]
   PIN tx_data[7]
@@ -283,7 +283,7 @@ MACRO uart_top
     ANTENNAGATEAREA 0.196500 ;
     PORT
       LAYER met2 ;
-        RECT 101.290 0.000 101.570 4.000 ;
+        RECT 89.330 0.000 89.610 4.000 ;
     END
   END tx_data[7]
   PIN tx_done
@@ -292,65 +292,66 @@ MACRO uart_top
     ANTENNADIFFAREA 0.340600 ;
     PORT
       LAYER met3 ;
-        RECT 104.260 97.960 108.260 98.560 ;
+        RECT 92.435 88.440 96.435 89.040 ;
     END
   END tx_done
   PIN tx_start
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.126000 ;
+    ANTENNAGATEAREA 0.213000 ;
     PORT
       LAYER met2 ;
-        RECT 16.650 0.000 16.930 4.000 ;
+        RECT 15.730 0.000 16.010 4.000 ;
     END
   END tx_start
   OBS
       LAYER li1 ;
-        RECT 5.520 10.795 102.580 106.165 ;
+        RECT 5.520 10.795 90.620 95.285 ;
       LAYER met1 ;
-        RECT 4.210 10.240 102.580 106.320 ;
+        RECT 4.210 10.640 90.620 95.440 ;
       LAYER met2 ;
-        RECT 4.230 114.700 53.630 114.980 ;
-        RECT 54.470 114.700 101.560 114.980 ;
-        RECT 4.230 4.280 101.560 114.700 ;
-        RECT 4.230 4.000 5.790 4.280 ;
-        RECT 6.630 4.000 16.370 4.280 ;
-        RECT 17.210 4.000 26.950 4.280 ;
-        RECT 27.790 4.000 37.530 4.280 ;
-        RECT 38.370 4.000 48.110 4.280 ;
-        RECT 48.950 4.000 58.690 4.280 ;
-        RECT 59.530 4.000 69.270 4.280 ;
-        RECT 70.110 4.000 79.850 4.280 ;
-        RECT 80.690 4.000 90.430 4.280 ;
-        RECT 91.270 4.000 101.010 4.280 ;
+        RECT 4.230 102.875 47.650 103.155 ;
+        RECT 48.490 102.875 89.600 103.155 ;
+        RECT 4.230 4.280 89.600 102.875 ;
+        RECT 4.230 4.000 6.250 4.280 ;
+        RECT 7.090 4.000 15.450 4.280 ;
+        RECT 16.290 4.000 24.650 4.280 ;
+        RECT 25.490 4.000 33.850 4.280 ;
+        RECT 34.690 4.000 43.050 4.280 ;
+        RECT 43.890 4.000 52.250 4.280 ;
+        RECT 53.090 4.000 61.450 4.280 ;
+        RECT 62.290 4.000 70.650 4.280 ;
+        RECT 71.490 4.000 79.850 4.280 ;
+        RECT 80.690 4.000 89.050 4.280 ;
       LAYER met3 ;
-        RECT 4.400 112.520 104.260 113.385 ;
-        RECT 3.990 103.040 104.260 112.520 ;
-        RECT 4.400 101.640 104.260 103.040 ;
-        RECT 3.990 98.960 104.260 101.640 ;
-        RECT 3.990 97.560 103.860 98.960 ;
-        RECT 3.990 92.160 104.260 97.560 ;
-        RECT 4.400 90.760 104.260 92.160 ;
-        RECT 3.990 81.280 104.260 90.760 ;
-        RECT 4.400 79.880 104.260 81.280 ;
-        RECT 3.990 70.400 104.260 79.880 ;
-        RECT 4.400 69.000 104.260 70.400 ;
-        RECT 3.990 59.520 104.260 69.000 ;
-        RECT 4.400 58.120 103.860 59.520 ;
-        RECT 3.990 48.640 104.260 58.120 ;
-        RECT 4.400 47.240 104.260 48.640 ;
-        RECT 3.990 37.760 104.260 47.240 ;
-        RECT 4.400 36.360 104.260 37.760 ;
-        RECT 3.990 26.880 104.260 36.360 ;
-        RECT 4.400 25.480 104.260 26.880 ;
-        RECT 3.990 20.080 104.260 25.480 ;
-        RECT 3.990 18.680 103.860 20.080 ;
-        RECT 3.990 16.000 104.260 18.680 ;
-        RECT 4.400 14.600 104.260 16.000 ;
-        RECT 3.990 5.120 104.260 14.600 ;
-        RECT 4.400 4.255 104.260 5.120 ;
+        RECT 4.400 100.280 92.435 101.145 ;
+        RECT 3.990 92.160 92.435 100.280 ;
+        RECT 4.400 90.760 92.435 92.160 ;
+        RECT 3.990 89.440 92.435 90.760 ;
+        RECT 3.990 88.040 92.035 89.440 ;
+        RECT 3.990 82.640 92.435 88.040 ;
+        RECT 4.400 81.240 92.435 82.640 ;
+        RECT 3.990 73.120 92.435 81.240 ;
+        RECT 4.400 71.720 92.435 73.120 ;
+        RECT 3.990 63.600 92.435 71.720 ;
+        RECT 4.400 62.200 92.435 63.600 ;
+        RECT 3.990 54.080 92.435 62.200 ;
+        RECT 4.400 52.680 92.035 54.080 ;
+        RECT 3.990 44.560 92.435 52.680 ;
+        RECT 4.400 43.160 92.435 44.560 ;
+        RECT 3.990 35.040 92.435 43.160 ;
+        RECT 4.400 33.640 92.435 35.040 ;
+        RECT 3.990 25.520 92.435 33.640 ;
+        RECT 4.400 24.120 92.435 25.520 ;
+        RECT 3.990 18.720 92.435 24.120 ;
+        RECT 3.990 17.320 92.035 18.720 ;
+        RECT 3.990 16.000 92.435 17.320 ;
+        RECT 4.400 14.600 92.435 16.000 ;
+        RECT 3.990 6.480 92.435 14.600 ;
+        RECT 4.400 5.615 92.435 6.480 ;
       LAYER met4 ;
-        RECT 49.975 41.655 56.745 97.065 ;
+        RECT 47.215 32.135 57.505 83.465 ;
+        RECT 59.905 32.135 60.425 83.465 ;
   END
 END uart_top
 END LIBRARY

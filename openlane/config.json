@@ -2,14 +2,15 @@
     "DESIGN_NAME": "uart_top",
     "VERILOG_FILES": "dir::src/*.v",
     "CLOCK_PORT": "clk",
-    "CLOCK_PERIOD": 20,
+    "CLOCK_PERIOD": 4.5,
     "PNR_SDC_FILE": "dir::src/uart.sdc",
     "SIGNOFF_SDC_FILE": "dir::src/uart.sdc",
-    "FP_CORE_UTIL": 35,
+    "FP_CORE_UTIL": 50,
     "FP_PIN_ORDER_CFG": "dir::pin_order.cfg",
     "pdk::sky130*": {
-        "CLOCK_PERIOD": 20,
-        "FP_CORE_UTIL": 35
+        "CLOCK_PERIOD": 4.5,
+        "FP_CORE_UTIL": 50
     },
-    "MAX_FANOUT_CONSTRAINT": 8
+    "MAX_FANOUT_CONSTRAINT": 8,
+    "SYNTH_STRATEGY": "DELAY 0"
 }

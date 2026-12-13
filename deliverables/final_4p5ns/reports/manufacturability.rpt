@@ -1,0 +1,19 @@
+Design Name: uart_top
+Run Directory: /openlane/designs/uart/runs/RUN_2026.12.13_16.40.12
+----------------------------------------
+
+Magic DRC Summary:
+Source: /openlane/designs/uart/runs/RUN_2026.12.13_16.40.12/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /openlane/designs/uart/runs/RUN_2026.12.13_16.40.12/logs/signoff/38-uart_top.lef.lvs.log
+Number of nets: 362                        |Number of nets: 362                        
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /openlane/designs/uart/runs/RUN_2026.12.13_16.40.12/logs/signoff/41-arc.log
+Pin violations: 0
+Net violations: 0

@@ -3,9 +3,9 @@
 report_clock_skew
 ============================================================================
 Clock clk
-   0.53 source latency _443_/CLK ^
-  -0.56 target latency _438_/CLK ^
+   0.53 source latency _501_/CLK ^
+  -0.55 target latency _495_/CLK ^
    0.00 CRPR
 --------------
-  -0.03 setup skew
+  -0.02 setup skew
 
