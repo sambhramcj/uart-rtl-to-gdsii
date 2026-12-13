@@ -17,6 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("prefix")
 ap.add_argument("csvs", nargs="+")
 ap.add_argument("--color", help="column to colour points by (default: auto)")
+ap.add_argument("--area", default="cell_area_um2", help="area column to plot: cell_area_um2, core_area_um2 or die_area_um2")
 a = ap.parse_args()
 
 META = {"status", "worst_setup_slack_ns", "worst_hold_slack_ns", "die_area_um2", "core_area_um2", "cell_area_um2",
@@ -38,7 +39,7 @@ knobs = [k for k in rows[0].keys() if k not in META and k != "freq_mhz"]
 for r in rows:
     p = num(r, "CLOCK_PERIOD") or num(r, "period_ns")
     r["_freq"] = 1000.0 / p if p else None
-    r["_area"] = num(r, "cell_area_um2") or num(r, "die_area_um2")
+    r["_area"] = num(r, a.area) or num(r, "die_area_um2")
     r["_power"] = num(r, "power_typ_uW")
     r["_label"] = ", ".join(f"{k}={r[k]}" for k in knobs if k not in ("CLOCK_PERIOD", "period_ns"))
 rows = [r for r in rows if r["_freq"] and r["_area"] is not None and r["status"] in ("PASS", "FAIL")]
@@ -61,12 +62,12 @@ def scatter(ykey, ylabel, fname, title):
     ax.set_title(title)
     ax.grid(alpha=0.25)
     if colour_key:
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=8, loc="center left", bbox_to_anchor=(1.01, 0.5))
     fig.tight_layout()
-    fig.savefig(fname, dpi=150)
+    fig.savefig(fname, dpi=150, bbox_inches="tight")
     print("wrote", fname)
 
-scatter("_area", "placed cell area (um2): core area x final utilisation", f"{a.prefix}_freq_area.png", "Frequency vs placed cell area")
+scatter("_area", f"{a.area} (um2)", f"{a.prefix}_freq_area.png", f"Frequency vs {a.area}")
 scatter("_power", "typical-corner power, vectorless estimate (uW)", f"{a.prefix}_freq_power.png",
         "Frequency vs power")
 
@@ -79,7 +80,7 @@ def dominates(x, y):
 front = [r for r in ok if not any(dominates(o, r) for o in ok)]
 front.sort(key=lambda r: -r["_freq"])
 print("\nPareto-optimal passing configurations (frequency up, area and power down):\n")
-print("| Frequency | Period | Config | Cell area | Typical power | Setup slack |")
+print("| Frequency | Period | Config | Area | Typical power | Setup slack |")
 print("|---|---|---|---|---|---|")
 for r in front:
     period = 1000.0 / r["_freq"]
