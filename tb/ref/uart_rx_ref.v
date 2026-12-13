@@ -1,4 +1,4 @@
-// Reference receiver (pre-optimisation), used only by tb_uart_rx_equiv.
+// Reference receiver: straightforward implementation (terminal-count compare inside the counter logic), used only by tb_uart_rx_equiv.
 `timescale 1ns/1ps
 
 module uart_rx_ref #(

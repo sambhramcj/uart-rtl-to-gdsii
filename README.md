@@ -1,12 +1,12 @@
 # UART: RTL to GDSII on SKY130
 
-An 8N1 UART (transmitter, receiver, baud generator) written in Verilog, verified with self-checking testbenches, and taken through the full physical design flow (synthesis, floorplan, placement, CTS, routing, signoff) using OpenLane 1 on the open SKY130 PDK. The receiver's critical path was optimised, proven cycle-equivalent to the original by random simulation, and measured across a clock-period sweep. Everything needed to reproduce the results is in this repository.
+An 8N1 UART (transmitter, receiver, baud generator) written in Verilog, verified with self-checking testbenches, and taken through the full physical design flow (synthesis, floorplan, placement, CTS, routing, signoff) using OpenLane 1 on the open SKY130 PDK. The clock period was swept to find where timing closes. Everything needed to reproduce the results is in this repository.
 
 ![Final layout](docs/images/layout_full.png)
 
 ## Key results
 
-Final design at a 5.5 ns clock (182 MHz):
+At a 5.5 ns clock (182 MHz):
 
 | Metric | Value |
 |---|---|
@@ -33,7 +33,7 @@ Deliverables (GDSII, LEF, DEF, netlist, SDC, reports, checksums): `deliverables/
 - 8 data bits, no parity, 1 stop bit, LSB first. Parameters: `CLOCK_HZ` (default 50 MHz) and `BAUD_RATE` (default 115200), giving 434 clocks per bit.
 - `baud_tick_gen`: counter-based baud tick, gated by an enable.
 - `uart_tx`: state machine with `tx_start`, `busy` and `done` handshakes. A `tx_start` while busy is ignored.
-- `uart_rx`: two-flop input synchronizer, start-bit validation at mid-bit (rejects glitches), mid-bit data sampling, stop-bit check. A bad stop bit raises `frame_error` for one cycle and the receiver then waits for the line to return high before re-arming, so a held-low line (break) cannot cause repeated false starts. Needs at least 4 clocks per bit.
+- `uart_rx`: two-flop input synchronizer, start-bit validation at mid-bit (rejects glitches), mid-bit data sampling, stop-bit check. A bad stop bit raises `frame_error` for one cycle and the receiver then waits for the line to return high before re-arming, so a held-low line (break) cannot cause repeated false starts. The terminal-count compare is registered one cycle early (a `hit` flag), which keeps the wide compare out of the counter reload path. Needs at least 4 clocks per bit.
 - Asynchronous active-low reset (`rst_n`).
 - `uart_top` ports: `clk`, `rst_n`, `tx_start`, `tx_data[7:0]`, `tx`, `tx_busy`, `tx_done`, `rx`, `rx_data[7:0]`, `rx_valid`, `frame_error`.
 
@@ -51,7 +51,7 @@ Deliverables (GDSII, LEF, DEF, netlist, SDC, reports, checksums): `deliverables/
 | `tb_uart` | exhaustive loopback of all 256 byte values |
 | `tb_uart_real_params` | real operating point (50 MHz, 434 clocks per bit): TX bit order with non-symmetric bytes, RX at 0 and +/-4% baud error, `tx_start` ignored while busy |
 | `tb_uart_waveform` | loopback of one byte, also used to generate the waveform below |
-| `tb_uart_rx_equiv` | random-stimulus equivalence of the receiver against the original implementation (`tb/ref/uart_rx_ref.v`): 9 configurations from 4 to 434 clocks per bit, 13,612 valid frames, outputs compared every clock cycle, 0 mismatches |
+| `tb_uart_rx_equiv` | random-stimulus equivalence of `uart_rx` against a straightforward reference implementation (`tb/ref/uart_rx_ref.v`): 9 configurations from 4 to 434 clocks per bit, 13,612 valid frames, outputs compared every clock cycle, 0 mismatches |
 
 ![Loopback waveform](docs/images/waveform_loopback.png)
 
@@ -63,40 +63,33 @@ The waveform uses a scaled-down clock (10 clocks per bit) so it stays readable. 
 - Configuration (`openlane/config.json`): 35% target core utilisation, max fanout 8, custom pin order (`openlane/pin_order.cfg`).
 - Constraints (`openlane/uart.sdc`): input and output delays of 40% of the clock period, 0.25 ns clock uncertainty, `rst_n` treated as a false path (asynchronous reset, recovery and removal not timed). All values derive from `CLOCK_PERIOD`, so one setting drives the clock sweep.
 
-### Receiver optimisation
-
-In the first implementation (git tag `v1.0-baseline`) the worst setup path at 5.5 ns started at the receiver's baud counter (`uart_receiver.counter[0]`), passed through two OR4 gates, an AND-OR gate and a mux, and ended at another receiver register: the terminal-count compare sat in series with the counter reload logic.
-
-The final design registers that compare one cycle early (a `hit` flag), which takes the compare out of the reload path. Behaviour is unchanged (see `tb_uart_rx_equiv`); the cost is one flip-flop.
-
 ### Clock sweep
 
-`scripts/sweep_clock.py` re-runs the flow at each period; `scripts/merge_sweeps.py` combines runs. Full results: `results/clock_sweep.csv` (final design) and `results/clock_sweep_original_rx.csv` (original receiver). Both on the same periods (setup slack at the worst corner):
+`scripts/sweep_clock.py` re-runs the flow at each clock period and `scripts/collect_results.py` extracts timing, power and area. Results are in `results/clock_sweep.csv` (setup slack at the worst corner):
 
-| Period | Original | Final |
-|---|---|---|
-| 5.7 ns (175 MHz) | +0.09 pass | +0.27 pass |
-| 5.6 ns (179 MHz) | -0.01 fail | +0.17 pass |
-| 5.5 ns (182 MHz) | -0.10 fail | +0.07 pass |
-| 5.4 ns (185 MHz) | +0.01 pass | -0.03 fail |
-| 5.3 ns (189 MHz) | -0.04 fail | +0.06 pass |
-| 5.2 ns (192 MHz) | -0.03 fail | -0.04 fail |
-| 5.1 ns (196 MHz) | -0.01 fail | -0.10 fail |
-| 5.0 ns (200 MHz) | -0.08 fail | +0.03 pass |
-| 4.9 ns (204 MHz) | -0.20 fail | -0.05 fail |
-| 4.8 ns (208 MHz) | -0.22 fail | -0.04 fail |
+| Period | Frequency | Setup slack | Typical power | Result |
+|---|---|---|---|---|
+| 5.7 ns | 175 MHz | +0.27 ns | 1000 uW | pass |
+| 5.6 ns | 179 MHz | +0.17 ns | 1020 uW | pass |
+| 5.5 ns | 182 MHz | +0.07 ns | 1040 uW | pass |
+| 5.4 ns | 185 MHz | -0.03 ns | 1060 uW | fail |
+| 5.3 ns | 189 MHz | +0.06 ns | 1080 uW | pass |
+| 5.2 ns | 192 MHz | -0.04 ns | 1110 uW | fail |
+| 5.1 ns | 196 MHz | -0.10 ns | 1130 uW | fail |
+| 5.0 ns | 200 MHz | +0.03 ns | 1150 uW | pass |
+| 4.9 ns | 204 MHz | -0.05 ns | 1170 uW | fail |
+| 4.8 ns | 208 MHz | -0.04 ns | 1220 uW | fail |
+| 4.6 ns | 217 MHz | -0.20 ns | 1260 uW | fail |
+| 4.4 ns | 227 MHz | -0.21 ns | 1340 uW | fail |
 
-The original receiver also passes at every slower period tested (5.8 ns up to 20 ns); the final design fails at 4.6 and 4.4 ns (-0.20 and -0.21 ns).
+Periods slower than 5.7 ns were not swept for this design. Observations:
 
-What the sweep shows:
-
-- **Dependable range:** the final design passes continuously from the slow side down to 5.5 ns (182 MHz); the original down to 5.7 ns (175 MHz), about 4% higher frequency.
-- **Slack:** the final design has more setup slack at 7 of the 10 periods compared (mean +0.09 ns, median +0.13 ns). At 5.4, 5.2 and 5.1 ns the original is slightly ahead, each by 0.1 ns or less.
-- **Isolated passes:** the final design passes at 5.3 and 5.0 ns (200 MHz) and the original at 5.4 ns, but their neighbours fail, so these are best-case runs, not stable operating points. Near the limit, small changes in the period change the placement and timing-repair result by about 0.1 ns. The flow is deterministic: re-running the same period gave identical results.
-- **Area:** synthesized cells fell from 286 to 269 (6%) and the die at 5.5 ns is 1.9% smaller (12,881 vs 13,131 um2). Cell counts do not change with the clock, because the flow uses an area-oriented synthesis strategy; only placement and timing repair respond to tighter clocks.
-- **Power** is about 3% higher in the final design at the same period (for example 1000 vs 975 uW at 5.7 ns). These are vectorless estimates and I have not isolated the cause.
-- **Hold:** worst hold slack stays at about +0.10 ns at every period, because OpenLane's hold repair targets a 0.1 ns margin (`PL_RESIZER_HOLD_SLACK_MARGIN`). In the original run at 5.7 ns, CTS found 18 endpoints with hold violations and inserted 20 hold buffers.
-- **Next limit:** in the final design at 5.4 ns the worst path starts at the receiver state register (`uart_receiver.state[0]`) and runs through state-decode gates and the counter reload mux. One-hot state encoding is the obvious next step.
+- **Dependable range:** timing closes at every period from 5.7 ns down to 5.5 ns (182 MHz). Below that it is intermittent.
+- **Isolated passes:** 5.3 ns and 5.0 ns (200 MHz) pass, but their neighbours fail, so these are best-case runs, not stable operating points. Near the limit, small changes in the period change the placement and timing-repair result by about 0.1 ns. The flow is deterministic: re-running the same period gives identical results.
+- **Critical path:** at 5.4 ns, the worst path (nominal-RC report) starts at the receiver state register (`uart_receiver.state[0]`), runs through state-decode gates and the counter reload mux, and ends at another receiver register. One-hot state encoding is the obvious next step.
+- **Hold:** worst hold slack stays at about +0.10 ns at every period, because OpenLane's hold repair targets a 0.1 ns margin (`PL_RESIZER_HOLD_SLACK_MARGIN`).
+- **Area:** the synthesized cell count is 269 at every period, because the flow uses an area-oriented synthesis strategy; only placement and timing repair respond to tighter clocks.
+- **Power** grows roughly linearly with frequency, at about 6 uW per MHz over this range.
 
 ![Metal layers and power straps](docs/images/layout_routing.png)
 
@@ -134,17 +127,17 @@ python3 scripts/collect_results.py <run_dir>                # summarise a run
 python3 scripts/render_layout.py <file.gds> out.png         # render a layout (needs the klayout Python package)
 ~~~
 
-`scripts/run_flow.sh` expects OpenLane 1 at `~/asic-projects/openlane1-flow` (override with `OPENLANE_ROOT`). The original receiver is available at the git tag `v1.0-baseline`.
+`scripts/run_flow.sh` expects OpenLane 1 at `~/asic-projects/openlane1-flow` (override with `OPENLANE_ROOT`).
 
 ## Repository layout
 
 ~~~
 rtl/          Verilog sources
-tb/           self-checking testbenches; tb/ref holds the original receiver used by the equivalence test
+tb/           self-checking testbenches; tb/ref holds the reference receiver used by the equivalence test
 openlane/     config.json, pin_order.cfg, uart.sdc, tool and PDK versions
 scripts/      flow runner, clock sweep, sweep merger, results collector, layout and waveform renderers
 deliverables/ final_5p5ns: GDSII, LEF, DEF, netlist, SDC and reports
-results/      clock sweep CSVs (final design and original receiver)
+results/      clock sweep CSV
 docs/images/  layout and waveform figures
 Makefile      test, lint, wave and flow targets
 ~~~
